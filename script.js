@@ -898,14 +898,16 @@
         const btn = document.createElement('button');
         btn.id = 'ps-custom-settings-btn';
         btn.type = 'button';
-        btn.className = 'cpeagBA1_PblpJn8Xgtv iJVAJMgccD4vj4E4o068 zIMibMuH7wcqUoW7KH1B IlG7b1K0AD7E7AMx6F5p nHWc2sto1C6Gm0Dpw_l0 C_QGmfTz6UFX93vfPt6Z qU2apWBO1yyEK0lZ3lPO kc5CjvU5hT9KEj0iTt3C VibeSettings_toggleSettingsButton__j6fIU';
+        // Собственные классы вместо хэшей классов Яндекс Музыки: в 2.4.0 они
+        // изменились, из-за чего кнопка и SVG оставались без размеров и стилей.
+        btn.className = 'ps-custom-settings-btn';
         btn.setAttribute('aria-label', 'Настроить Мою волну');
         btn.innerHTML = `
-            <span class="JjlbHZ4FaP9EAcR_1DxF">
-                <svg class="J9wTKytjOWG73QMoN5WP elJfazUBui03YWZgHCbW l3tE1hAMmBj2aoPPwU08" focusable="false" aria-hidden="true">
+            <span class="ps-custom-settings-btn__inner">
+                <svg class="ps-custom-settings-btn__icon" width="16" height="16" viewBox="0 0 16 16" focusable="false" aria-hidden="true">
                     <use xlink:href="/icons/sprite.svg#filter_xxs"></use>
                 </svg>
-                <span class="_MWOVuZRvUQdXKTMcOPx tk7ahHRDYXJMMB879KUA _3_Mxw7Si7j2g4kWjlpR">Настроить</span>
+                <span class="ps-custom-settings-btn__label">Настроить</span>
             </span>
         `;
 

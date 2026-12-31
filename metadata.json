@@ -5,7 +5,7 @@
     "libraryLogo": "",
     "author": "BackUndoTap",
     "description": "Тема добавляет размытие и стеклянные подложки, анимации, плотность фона, три вида боковой панели и интеграции с ToVibe и CoverDownloader — всё настраивается в параметрах аддона.",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "css": "style.css",
     "script": "script.js",
     "type": "theme",

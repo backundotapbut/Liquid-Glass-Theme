@@ -1019,20 +1019,104 @@
   display: none !important;
 }
 
-/* === КНОПКА "НАСТРОИТЬ" === */
+/* === КНОПКА "НАСТРОИТЬ" — стиль liquid glass как у плеера === */
 .ps-wave-layout #ps-custom-settings-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
   position: relative !important;
   z-index: 50 !important;
   cursor: pointer !important;
   pointer-events: auto !important;
-  display: flex !important;
+  display: inline-flex !important;
+  align-items: center !important;
   justify-content: center !important;
-  width: fit-content !important;
+  gap: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  min-width: 136px !important;
+  min-height: 0 !important;
   max-width: 100% !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  margin-top: 12px !important;
+  padding: 12px 22px !important;
+  margin: 12px auto 0 !important;
+  border: none !important;
+  border-radius: 999px !important;
+  background-color: color-mix(
+      in srgb,
+      var(--ym-controls-color-secondary-default-hovered) var(--ps-controls-bg-opacity, 35%),
+      transparent
+  ) !important;
+  background-image: var(--ps-glass-sheen-small) !important;
+  backdrop-filter: var(--ps-filter-base, blur(4px)) !important;
+  -webkit-backdrop-filter: var(--ps-filter-base, blur(4px)) !important;
+  box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ym-controls-color-secondary-on_default-enabled) 10%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  color: var(--ym-controls-color-primary-text-enabled, #fff) !important;
+  font: inherit !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+  outline: none !important;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease !important;
   box-sizing: border-box !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn:hover {
+  background-color: color-mix(
+      in srgb,
+      var(--ym-controls-color-secondary-default-hovered) var(--ps-controls-hover-bg-opacity, 50%),
+      transparent
+  ) !important;
+  box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ym-controls-color-secondary-on_default-enabled) 16%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn:active {
+  transform: scale(0.97) !important;
+  box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ym-controls-color-secondary-on_default-enabled) 18%, transparent),
+      inset 0 1px 2px rgba(0, 0, 0, 0.22) !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ym-controls-color-primary-on_default-enabled) 60%, transparent) !important;
+  outline-offset: 2px !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn .ps-custom-settings-btn__inner {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  white-space: nowrap !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn .ps-custom-settings-btn__icon {
+  display: block !important;
+  width: 20px !important;
+  height: 20px !important;
+  min-width: 20px !important;
+  min-height: 20px !important;
+  flex: 0 0 20px !important;
+  color: currentColor !important;
+  fill: currentColor !important;
+}
+
+.ps-wave-layout #ps-custom-settings-btn .ps-custom-settings-btn__label {
+  display: inline-block !important;
+  color: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+}
+
+/* Переменные для ховера кнопки */
+:root {
+  --ps-controls-hover-bg-opacity: 50%;
 }
 
 /* Если установлен ToVibe, форма уже даёт нижний отступ — не раздуваем его */
@@ -1349,4 +1433,138 @@
     .ps-timecode-overlay {
         transition: none !important;
     }
+}
+
+/* ==== Контекстное меню волны (VibeContextButton_menu) — liquid glass ==== */
+/* Основной контейнер меню */
+.ps-wave-layout [class*="VibeContextButton_menu__"],
+.ps-wave-layout ._menu_bipjx_1 {
+  background-color: color-mix(
+      in srgb,
+      var(--ym-background-color-primary-enabled-popover) var(--ps-popover-bg-opacity, 35%),
+      transparent
+  ) !important;
+  background-image: var(--ps-glass-sheen) !important;
+  backdrop-filter: var(--ps-filter-panel, blur(8px)) !important;
+  -webkit-backdrop-filter: var(--ps-filter-panel, blur(8px)) !important;
+  box-shadow: var(--ps-glass-rim-small) !important;
+  border: none !important;
+  border-radius: var(--ym-radius-size-xl, 1rem) !important;
+  padding: 8px 0 !important;
+  overflow: hidden !important;
+}
+
+/* Заголовок меню (название волны + описание) */
+.ps-wave-layout [class*="VibeContextButton_menuHeader__"],
+.ps-wave-layout [class*="VibeContextButton_menuHeaderTitle__"],
+.ps-wave-layout [class*="VibeContextButton_menuHeaderDescription__"] {
+  color: var(--ym-controls-color-primary-text-enabled, #fff) !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_menuHeaderTitle__"] {
+  font-weight: 600 !important;
+  font-size: var(--ym-font-size-body-l) !important;
+  line-height: 1.3 !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_menuHeaderDescription__"] {
+  font-size: var(--ym-font-size-body-s) !important;
+  opacity: 0.7 !important;
+}
+
+/* Разделитель */
+.ps-wave-layout [class*="VibeContextButton_menuHeaderDivider__"] {
+  background-color: color-mix(in srgb, var(--ym-controls-color-secondary-on_default-enabled) 12%, transparent) !important;
+  margin: 8px 12px !important;
+  height: 1px !important;
+}
+
+/* Список пунктов меню */
+.ps-wave-layout [class*="VibeContextButton_menuList__"] {
+  padding: 4px 0 !important;
+}
+
+/* Пункты меню (кнопки) */
+.ps-wave-layout [class*="VibeContextButton_menuItem__"] {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background: none !important;
+  border: none !important;
+  color: var(--ym-controls-color-primary-text-enabled, #fff) !important;
+  font: inherit !important;
+  font-size: var(--ym-font-size-body-m) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  text-align: left !important;
+  width: 100% !important;
+  padding: 10px 16px !important;
+  margin: 2px 8px !important;
+  border-radius: var(--ym-radius-size-m, 12px) !important;
+  transition: background-color 0.14s ease !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_menuItem__"]:hover,
+.ps-wave-layout [class*="VibeContextButton_menuItem__"]:focus {
+  background-color: color-mix(
+      in srgb,
+      var(--ym-controls-color-secondary-default-hovered) var(--ps-controls-bg-opacity, 35%),
+      transparent
+  ) !important;
+  outline: none !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_menuItem__"]:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ym-controls-color-primary-on_default-enabled) 60%, transparent) !important;
+  outline-offset: -2px !important;
+}
+
+/* Иконки в пунктах меню */
+.ps-wave-layout [class*="VibeContextButton_menuItemIcon__"] {
+  flex-shrink: 0 !important;
+  width: 20px !important;
+  height: 20px !important;
+  color: var(--ym-controls-color-secondary-on_default-enabled) !important;
+  fill: currentColor !important;
+  margin-right: 12px !important;
+}
+
+/* Контейнер содержимого пункта */
+.ps-wave-layout [class*="VibeContextButton_menuItem__"] ._contentContainer_2mlxb_2,
+.ps-wave-layout [class*="VibeContextButton_menuItem__"] [class*="_contentContainer_"] {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+/* Текст пункта меню */
+.ps-wave-layout [class*="VibeContextButton_menuItem__"] span:not([class*="Icon"]) {
+  color: inherit !important;
+}
+
+/* Специфичный пункт "Сбросить" с подзаголовком */
+.ps-wave-layout [class*="VibeContextButton_resetMenuItemLabel__"] {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  color: inherit !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_resetMenuItemTitle__"] {
+  font-weight: 600 !important;
+  font-size: var(--ym-font-size-body-m) !important;
+}
+
+.ps-wave-layout [class*="VibeContextButton_resetMenuItemContext__"] {
+  font-size: var(--ym-font-size-body-s) !important;
+  opacity: 0.7 !important;
+  font-weight: 500 !important;
+}
+
+/* Иконка "закрыть" в пункте "Сбросить" */
+.ps-wave-layout [class*="VibeContextButton_resetMenuItemIcon__"] {
+  width: 20px !important;
+  height: 20px !important;
 }
